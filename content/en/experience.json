@@ -28,7 +28,11 @@
     },
     {
       "group": "AI and LLM applications",
-      "items": ["LLM APIs", "RAG", "Tool Calling", "Structured Outputs", "Guardrails", "Observability"]
+      "items": ["LLM APIs", "RAG", "AI agents", "Tool Calling", "Structured Outputs", "Guardrails", "Observability"]
+    },
+    {
+      "group": "AI-assisted development",
+      "items": ["Claude Code", "Codex", "ChatGPT", "Gemini"]
     },
     {
       "group": "Engineering",
