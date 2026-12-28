@@ -38,7 +38,7 @@ export default async function CvPage({ params }: Props) {
   ];
 
   return (
-    <div className="space-y-8 print:text-[0.8125rem]">
+    <div className="space-y-8 print:space-y-6 print:text-[0.8125rem]">
       <header>
         <h1 className="text-4xl font-semibold tracking-tight">
           {profile.name}
