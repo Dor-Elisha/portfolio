@@ -1,0 +1,13 @@
+{
+  "degree": "B.Sc. in Computer Science",
+  "school": "The Open University of Israel",
+  "since": "2023",
+  "status": "In progress",
+  "courses": [],
+  "certifications": [
+    {
+      "name": "Microsoft Official Course 40366A: Networking Fundamentals",
+      "description": "Core concepts in communication, infrastructure and computer networks."
+    }
+  ]
+}

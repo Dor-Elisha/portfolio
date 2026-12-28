@@ -1,0 +1,11 @@
+{
+  "title": "SPF Record Checker",
+  "summary": "Check a domain's SPF record and find the mistakes that hurt email delivery.",
+  "tags": ["Web", "Work"],
+  "tech": ["PHP", "JavaScript", "REST APIs", "DNS"],
+  "featured": true,
+  "order": 3,
+  "problem": "An SPF record tells the world which servers may send email for a domain. A small mistake in it can cause legitimate email to be rejected.",
+  "built": "A domain validation tool on Trustifi's website that checks SPF records, highlights configuration issues and helps users troubleshoot email authentication and deliverability.",
+  "links": { "live": "https://trustifi.com/spf-record-checker/" }
+}
