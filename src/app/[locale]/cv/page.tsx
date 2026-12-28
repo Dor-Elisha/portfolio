@@ -51,7 +51,7 @@ export default async function CvPage({ params }: Props) {
             </li>
           ))}
         </ul>
-        <p className="mt-5 max-w-3xl leading-relaxed">{profile.about[0]}</p>
+        <p className="mt-5 max-w-3xl leading-relaxed">{profile.cvSummary}</p>
       </header>
 
       <Section title={ui.experience.title}>

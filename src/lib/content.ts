@@ -39,6 +39,7 @@ export type Profile = {
   headline: string;
   intro: string;
   about: string[];
+  cvSummary: string;
   email: string;
   linkedin: string;
   github: string;

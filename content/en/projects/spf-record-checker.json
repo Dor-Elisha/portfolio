@@ -7,6 +7,7 @@
   "order": 3,
   "problem": "An SPF record tells the world which servers may send email for a domain. A small mistake in it can cause legitimate email to be rejected.",
   "built": "A domain validation tool that checks SPF records, highlights configuration issues and helps users troubleshoot email authentication and deliverability. I built everything on the WordPress marketing site in PHP: the tool itself, the connection to Trustifi's existing Node.js backend, and the way the results are presented.",
+  "challenge": "Working out how to show what a record means and where it goes wrong. I started with a prototype, took advice from Trustifi's CISO on how to present the results, and designed the final version accordingly.",
   "links": {
     "live": "https://trustifi.com/spf-record-checker/"
   }

@@ -4,11 +4,15 @@
   "headline": "4 years building SaaS products",
   "intro": "I build product features from the interface to the server. Most recently that was at Trustifi, an email security company, working with Angular, Node.js, TypeScript and PHP.",
   "about": [
-    "I'm a software developer with four years of hands-on experience building SaaS web products at a cybersecurity startup. I worked on features end to end: the interface, the server logic, the API integrations and the production deployment.",
-    "Much of my work has been modernizing legacy systems, building AI-powered product features, and connecting frontend workflows to backend services. I like taking a complex technical requirement and turning it into something clear and reliable to use.",
-    "Alongside that, I'm studying for a B.Sc. in Computer Science at The Open University of Israel."
+    "I'm a software developer with four years of experience at a startup, and a Computer Science student at The Open University of Israel.",
+    "I started on my own. After my military service I taught myself development for almost a year, then looked for a project to volunteer on so I could get real experience. That led me to Trustifi, an email security startup. I redesigned its marketing website and improved its SEO, and two months later they offered me a place on the development team.",
+    "For the first year and a half I focused on the frontend, in Angular, and gradually moved into the Node.js backend as well. I took more than 20 features all the way from specification, through development and testing, to production. The project I'm proudest of is the RAG-based AI Assistant I built into the product. It answers users' technical questions and helped reduce product-related support tickets by about 65%.",
+    "We were a small team, so I took on more than development. I was responsible for the marketing website, built free tools such as the SPF Record Checker and the Email Analyzer to bring in traffic, and set up the marketing team's CRM.",
+    "I've been studying for my degree alongside work, which has taught me a lot about managing my time and sticking with things."
   ],
+  "cvSummary": "I'm a software developer with four years of hands-on experience building SaaS web products at a cybersecurity startup. I worked on features end to end: the interface, the server logic, the API integrations and the production deployment.",
   "email": "dorelisha21@gmail.com",
   "linkedin": "https://linkedin.com/in/dor-elisha",
-  "github": "https://github.com/Dor-Elisha"
+  "github": "https://github.com/Dor-Elisha",
+  "photo": "/images/dor-elisha.jpg"
 }

@@ -70,9 +70,15 @@ test("the transcript keeps course details and grades in view on a phone", async 
   await expect(row.getByText(/20109.*Spring 2025\/26.*7 credits/)).toBeVisible();
 });
 
-test("about tells the story in first person", async ({ page }) => {
+test("about tells the story in first person, with a photo", async ({ page }) => {
   await page.goto("/en/about");
-  await expect(page.getByRole("main")).toContainText("I'm a software developer");
+  const main = page.getByRole("main");
+  await expect(main).toContainText("I'm a software developer");
+  await expect(main).toContainText("I taught myself");
+  const photo = main.getByRole("img", { name: "Dor Elisha" });
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveJSProperty("complete", true);
+  await expect(photo).not.toHaveJSProperty("naturalWidth", 0);
 });
 
 test("contact links to email, LinkedIn and GitHub", async ({ page }) => {

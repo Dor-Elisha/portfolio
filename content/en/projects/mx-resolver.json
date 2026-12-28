@@ -7,6 +7,7 @@
   "order": 2,
   "problem": "When email doesn't arrive, one of the first things to check is which mail servers a domain points to and in what order they are used.",
   "built": "A DNS lookup utility that helps users analyze mail server configuration, MX records, routing priority and email infrastructure setup. I built everything on the WordPress marketing site in PHP: the tool itself, the connection to Trustifi's existing Node.js backend, and the way the results are presented.",
+  "challenge": "Deciding which mail server details to show and how to lay them out. As with the other tools, I built a prototype of the results, went over it with Trustifi's CISO, and refined the design from there.",
   "links": {
     "live": "https://trustifi.com/mx-resolver-tool/"
   }
