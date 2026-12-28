@@ -13,5 +13,62 @@
   "theme": {
     "toLight": "Switch to light mode",
     "toDark": "Switch to dark mode"
+  },
+  "home": {
+    "downloadCv": "Download CV",
+    "viewProjects": "View projects",
+    "selectedWork": "Selected work",
+    "selectedWorkIntro": "Public tools I built at Trustifi.",
+    "experience": "Experience",
+    "experienceLink": "See my experience",
+    "studies": "Studies",
+    "studiesLink": "See my studies",
+    "contact": "Get in touch"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "What I've built, what each project is for, and how it works.",
+    "filterLabel": "Filter by topic",
+    "all": "All",
+    "problem": "The problem",
+    "built": "What I built",
+    "challenge": "What was hard",
+    "tech": "Technologies",
+    "screens": "Screens",
+    "openTool": "Open tool",
+    "viewCode": "View code",
+    "back": "All projects"
+  },
+  "experience": {
+    "title": "Experience",
+    "intro": "Where I've worked and what I did there.",
+    "skills": "Skills"
+  },
+  "studies": {
+    "title": "Studies",
+    "intro": "My degree, courses and certifications.",
+    "since": "Since",
+    "courses": "Courses",
+    "course": "Course",
+    "grade": "Grade",
+    "certifications": "Certifications"
+  },
+  "about": {
+    "title": "About"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "The easiest way to reach me is by email.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "links": {
+    "newTab": "opens in a new tab"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page doesn't exist, or it has moved.",
+    "home": "Go to the home page"
   }
 }
