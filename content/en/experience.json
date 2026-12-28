@@ -11,7 +11,7 @@
         "Built an end-to-end AI Assistant for the SaaS product, integrating LLM APIs, RAG, Tool Calling, Structured Outputs, Guardrails and Observability to answer questions from product documentation. It helped reduce product-related support tickets by approximately 65%.",
         "Modernized a legacy Angular 2 frontend by migrating it to a newer Angular version, refactoring components, updating dependencies and resolving breaking changes.",
         "Developed a reusable frontend component system for the Angular application, standardizing UI patterns and reducing duplicated code across product features.",
-        "Developed end-to-end web tools for the company's marketing website, including Email Analyzer, MX Resolver and SPF Record Checker, contributing to an approximately 45% increase in website traffic.",
+        "Developed web tools for the company's marketing website, including Email Analyzer, MX Resolver and SPF Record Checker, connecting PHP frontends to the backend product APIs and contributing to an approximately 45% increase in website traffic.",
         "Improved production stability and code quality by investigating frontend and backend issues, handling edge cases, strengthening validation flows and refactoring complex components."
       ]
     }
