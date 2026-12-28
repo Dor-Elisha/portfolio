@@ -3,7 +3,99 @@
   "school": "The Open University of Israel",
   "since": "2023",
   "status": "In progress",
-  "courses": [],
+  "courses": [
+    {
+      "number": "20441",
+      "name": "Introduction to Computer Science Using Java",
+      "semester": "Fall",
+      "year": "2023/24",
+      "level": "Regular",
+      "credits": 6,
+      "grade": 67
+    },
+    {
+      "number": "20476",
+      "name": "Discrete Mathematics",
+      "semester": "Spring",
+      "year": "2023/24",
+      "level": "Regular",
+      "credits": 4,
+      "grade": 70
+    },
+    {
+      "number": "20474",
+      "name": "Infinitesimal Calculus I",
+      "semester": "Fall",
+      "year": "2024/25",
+      "level": "Regular",
+      "credits": 7,
+      "grade": 94
+    },
+    {
+      "number": "20466",
+      "name": "Logic for Computer Science",
+      "semester": "Spring",
+      "year": "2024/25",
+      "level": "Regular",
+      "credits": 4,
+      "grade": 72
+    },
+    {
+      "number": "20471",
+      "name": "Computer Organization",
+      "semester": "Summer",
+      "year": "2024/25",
+      "level": "Regular",
+      "credits": 4,
+      "grade": 81
+    },
+    {
+      "number": "31017",
+      "name": "English for Computer Science and Mathematics: Advanced B",
+      "semester": "Fall",
+      "year": "2025/26",
+      "level": "Regular",
+      "credits": 0,
+      "grade": 82
+    },
+    {
+      "number": "20109",
+      "name": "Linear Algebra I",
+      "semester": "Spring",
+      "year": "2025/26",
+      "level": "Regular",
+      "credits": 7,
+      "grade": 95
+    },
+    {
+      "number": "20475",
+      "name": "Infinitesimal Calculus II",
+      "semester": "Spring",
+      "year": "2025/26",
+      "level": "Regular",
+      "credits": 7,
+      "grade": 82
+    },
+    {
+      "number": "20425",
+      "name": "Probability and Introduction to Statistics for Computer Science",
+      "semester": "Fall",
+      "year": "2026/27",
+      "level": "Regular",
+      "credits": 5,
+      "grade": null
+    },
+    {
+      "number": "20407",
+      "name": "Data Structures and Introduction to Algorithms",
+      "semester": "Fall",
+      "year": "2026/27",
+      "level": "Regular",
+      "credits": 6,
+      "grade": null
+    }
+  ],
+  "average": 82,
   "certifications": [
     {
       "name": "Microsoft Official Course 40366A: Networking Fundamentals",

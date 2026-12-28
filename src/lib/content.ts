@@ -59,12 +59,24 @@ export type Experience = {
   skills: { group: string; items: string[] }[];
 };
 
+export type Course = {
+  number: string;
+  name: string;
+  semester: string;
+  year: string;
+  level: string;
+  credits: number;
+  /** Null while the course is in progress. */
+  grade: number | null;
+};
+
 export type Studies = {
   degree: string;
   school: string;
   since: string;
   status: string;
-  courses: { name: string; grade: number }[];
+  courses: Course[];
+  average?: number;
   certifications: { name: string; description: string }[];
 };
 

@@ -4,9 +4,10 @@ import { routes } from "./routes";
 const jobTarget =
   /seeking|looking for|open to work|full[- ]time|part[- ]time|student position|internship/i;
 const phoneNumber = /(\+972|\b05\d)[\d\- ]{7,}/;
+const idNumber = /\b\d{9}\b/;
 
 for (const route of routes) {
-  test(`${route} states no job target and no phone number`, async ({
+  test(`${route} states no job target and no personal numbers`, async ({
     page,
   }) => {
     const response = await page.goto(route);
@@ -14,6 +15,7 @@ for (const route of routes) {
     const text = await page.locator("body").innerText();
     expect(text).not.toMatch(jobTarget);
     expect(text).not.toMatch(phoneNumber);
+    expect(text).not.toMatch(idNumber);
   });
 }
 

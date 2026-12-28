@@ -47,9 +47,19 @@
     "title": "Studies",
     "since": "Since",
     "courses": "Courses",
-    "course": "Course",
-    "grade": "Grade",
-    "certifications": "Certifications"
+    "certifications": "Certifications",
+    "columns": {
+      "number": "No.",
+      "name": "Course",
+      "semester": "Semester",
+      "year": "Year",
+      "level": "Level",
+      "credits": "Credits",
+      "grade": "Grade"
+    },
+    "creditsUnit": "credits",
+    "inProgress": "In progress",
+    "average": "Average grade"
   },
   "about": {
     "title": "About"

@@ -16,8 +16,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function StudiesPage({ params }: Props) {
   const locale = await localeFrom(params);
   const ui = getUi(locale).studies;
-  const { degree, school, since, status, courses, certifications } =
-    getStudies(locale);
+  const {
+    degree,
+    school,
+    since,
+    status,
+    courses,
+    average,
+    certifications,
+  } = getStudies(locale);
 
   return (
     <>
@@ -29,7 +36,7 @@ export default async function StudiesPage({ params }: Props) {
             {ui.since} {since}. {status}.
           </p>
         </Section>
-        <Courses courses={courses} locale={locale} />
+        <Courses courses={courses} average={average} locale={locale} />
         {certifications.length > 0 && (
           <Section title={ui.certifications}>
             <Certifications items={certifications} />

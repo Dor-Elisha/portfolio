@@ -40,6 +40,36 @@ test("studies shows the degree and certification", async ({ page }) => {
   await expect(main).toContainText("40366A");
 });
 
+test("studies shows the full transcript with its average", async ({ page }) => {
+  await page.goto("/en/studies");
+  const table = page.getByRole("table", { name: "Courses" });
+  await expect(table.getByRole("columnheader")).toHaveText([
+    "No.",
+    "Course",
+    "Semester",
+    "Year",
+    "Level",
+    "Credits",
+    "Grade",
+  ]);
+  await expect(
+    table.getByRole("row").filter({ hasText: "Linear Algebra I" }),
+  ).toContainText("95");
+  await expect(table).toContainText("Data Structures");
+  await expect(page.getByRole("main")).toContainText(/Average grade\s*82/);
+});
+
+test("the transcript keeps course details and grades in view on a phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/en/studies");
+  const row = page.getByRole("row").filter({ hasText: "Linear Algebra I" });
+  await row.scrollIntoViewIfNeeded();
+  await expect(row.getByText("95", { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(row.getByText(/20109.*Spring 2025\/26.*7 credits/)).toBeVisible();
+});
+
 test("about tells the story in first person", async ({ page }) => {
   await page.goto("/en/about");
   await expect(page.getByRole("main")).toContainText("I'm a software developer");
