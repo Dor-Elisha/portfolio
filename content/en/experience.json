@@ -36,7 +36,7 @@
     },
     {
       "group": "Engineering",
-      "items": ["Git", "Code review", "Debugging", "Refactoring", "Feature ownership", "Technical debt reduction"]
+      "items": ["Agile development", "Git", "Code review", "Debugging", "Refactoring", "Feature ownership", "Technical debt reduction"]
     }
   ]
 }
