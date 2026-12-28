@@ -6,7 +6,7 @@ test("home introduces the person and leads to CV and projects", async ({
   await page.goto("/en");
   const main = page.getByRole("main");
   await expect(main).toContainText(
-    /Dor Elisha.*Software Developer.*4 years building SaaS products.*B\.Sc\. in Computer Science/s,
+    /Dor Elisha.*Software Developer.*4 years building SaaS products.*B\.Sc\. in Computer Science.*in progress/s,
   );
   await expect(main.getByRole("link", { name: "Download CV" })).toHaveAttribute(
     "href",

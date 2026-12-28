@@ -36,7 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           {profile.intro}
         </p>
         <p className="mt-3 max-w-xl text-muted">
-          {studies.degree}, {studies.school}
+          {studies.degree}, {studies.school} ({studies.status.toLowerCase()})
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href={cvPath} variant="primary" download>
@@ -49,7 +49,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {featured.length > 0 && (
-        <Section title={ui.selectedWork} intro={ui.selectedWorkIntro}>
+        <Section title={ui.selectedWork}>
           <ProjectGrid>
             {featured.map((project) => (
               <li key={project.slug}>
