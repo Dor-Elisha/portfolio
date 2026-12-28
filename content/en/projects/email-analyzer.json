@@ -2,10 +2,12 @@
   "title": "Email Analyzer",
   "summary": "Paste an email's headers and see where it came from and whether it passed authentication.",
   "tags": ["Web", "Work"],
-  "tech": ["PHP", "JavaScript", "REST APIs"],
+  "tech": ["PHP", "WordPress", "Node.js", "REST APIs"],
   "featured": true,
   "order": 1,
   "problem": "Email headers hold the answers to where a message came from and whether it can be trusted, but in their raw form they are long and hard to read.",
-  "built": "An interactive tool on Trustifi's website that inspects email headers, authentication results, routing data and technical message details, and presents them in a clear web interface.",
-  "links": { "live": "https://trustifi.com/email-analyzer/" }
+  "built": "An interactive tool that inspects email headers, authentication results, routing data and technical message details, and presents them in a clear web interface. It lives on the company's WordPress marketing site: the PHP server sends each request to Trustifi's Node.js backend and renders the result.",
+  "links": {
+    "live": "https://trustifi.com/email-analyzer/"
+  }
 }

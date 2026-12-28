@@ -2,10 +2,12 @@
   "title": "MX Resolver",
   "summary": "Look up a domain's mail servers and the order in which they receive email.",
   "tags": ["Web", "Work"],
-  "tech": ["PHP", "JavaScript", "REST APIs", "DNS"],
+  "tech": ["PHP", "WordPress", "Node.js", "REST APIs", "DNS"],
   "featured": true,
   "order": 2,
   "problem": "When email doesn't arrive, one of the first things to check is which mail servers a domain points to and in what order they are used.",
-  "built": "A DNS lookup utility on Trustifi's website that helps users analyze mail server configuration, MX records, routing priority and email infrastructure setup.",
-  "links": { "live": "https://trustifi.com/mx-resolver-tool/" }
+  "built": "A DNS lookup utility that helps users analyze mail server configuration, MX records, routing priority and email infrastructure setup. It lives on the company's WordPress marketing site: the PHP server sends each request to Trustifi's Node.js backend and renders the result.",
+  "links": {
+    "live": "https://trustifi.com/mx-resolver-tool/"
+  }
 }
