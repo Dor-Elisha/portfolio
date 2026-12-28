@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
+import { defaultLocale } from "./src/lib/i18n";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  experimental: {
+    // The root layout lives under [locale], so 404s need their own document.
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +13,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [{ source: "/", destination: `/${defaultLocale}`, permanent: false }];
   },
 };
 

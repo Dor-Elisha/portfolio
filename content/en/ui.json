@@ -1,0 +1,17 @@
+{
+  "siteName": "Dor Elisha",
+  "siteDescription": "Projects, experience and studies of Dor Elisha, Software Developer.",
+  "skipToContent": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "projects": "Projects",
+    "experience": "Experience",
+    "studies": "Studies",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  }
+}
