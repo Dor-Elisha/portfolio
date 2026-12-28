@@ -13,15 +13,18 @@
   color-scheme: light;
 }
 
-.dark {
-  --canvas: #141113;
-  --surface: #1e1a1c;
-  --line: #352e31;
-  --ink: #f1ecee;
-  --muted: #ab9fa3;
-  --accent: #f08a93;
-  --on-accent: #2a0a10;
-  color-scheme: dark;
+/* Paper always gets the light palette. */
+@media not print {
+  .dark {
+    --canvas: #141113;
+    --surface: #1e1a1c;
+    --line: #352e31;
+    --ink: #f1ecee;
+    --muted: #ab9fa3;
+    --accent: #f08a93;
+    --on-accent: #2a0a10;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {

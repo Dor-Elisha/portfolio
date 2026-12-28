@@ -1,12 +1,16 @@
 import type { Job } from "@/lib/content";
 
-export function JobEntry({ job }: { job: Job }) {
+type JobEntryProps = { job: Job; headingLevel: 2 | 3 };
+
+export function JobEntry({ job, headingLevel }: JobEntryProps) {
+  const Heading = `h${headingLevel}` as const;
+
   return (
     <article>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-        <h2 className="text-xl font-semibold">
+        <Heading className="text-xl font-semibold">
           {job.role}, {job.company}
-        </h2>
+        </Heading>
         <p className="text-muted">
           {job.from} – {job.to}
         </p>

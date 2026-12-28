@@ -14,7 +14,7 @@ export function ContactLinks({ locale }: { locale: Locale }) {
           href={`mailto:${email}`}
           className="font-medium text-accent underline-offset-4 hover:underline"
         >
-          {ui.email}
+          {email}
         </a>
       </li>
       <li>

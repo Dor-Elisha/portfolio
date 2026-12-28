@@ -32,6 +32,6 @@ e2e/                   Browser tests
 
 **Adding a project** takes one JSON file in `content/en/projects/`; its name becomes the URL. The file is validated during the build, which fails with the file and field name if something is wrong. Images go in `public/projects/<slug>/`.
 
-**Languages.** Every route lives under a locale and styles use logical directions, so a right-to-left language needs content files and an entry in `src/lib/i18n.ts`, not layout changes. A test keeps physical directions out of the styles.
+**Languages.** Every route lives under a locale and styles use logical directions, so a right-to-left language needs no layout changes. Adding one takes its content files, an entry in `src/lib/i18n.ts` (the type checker then points to the dictionaries to extend), a language switch in the header, and its own 404 text and CV file. A test keeps physical directions out of the styles.
 
 **The CV** is printed from `/en/cv`, which uses the same content as the site, so the two can't drift apart as long as `npm run cv` runs after a content change.

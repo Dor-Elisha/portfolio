@@ -53,7 +53,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <ProjectGrid>
             {featured.map((project) => (
               <li key={project.slug}>
-                <ProjectCard project={project} locale={locale} />
+                <ProjectCard
+                  project={project}
+                  locale={locale}
+                  headingLevel={3}
+                />
               </li>
             ))}
           </ProjectGrid>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { filterByTag } from "@/lib/filter";
 import { ProjectGrid } from "./ProjectGrid";
 
 type ProjectFilterProps = {
@@ -11,9 +12,7 @@ type ProjectFilterProps = {
 
 export function ProjectFilter({ tags, items, labels }: ProjectFilterProps) {
   const [selected, setSelected] = useState<string | null>(null);
-  const visible = selected
-    ? items.filter((item) => item.tags.includes(selected))
-    : items;
+  const visible = filterByTag(items, selected);
   const options = [
     { label: labels.all, value: null },
     ...tags.map((tag) => ({ label: tag, value: tag })),

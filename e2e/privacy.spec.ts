@@ -33,6 +33,7 @@ test("the CV page is a complete CV kept out of search results", async ({
   ]) {
     await expect(main).toContainText(text);
   }
+  await expect(main.getByRole("heading", { name: "Experience" })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,

@@ -54,9 +54,15 @@ export default async function CvPage({ params }: Props) {
         <p className="mt-5 max-w-3xl leading-relaxed">{profile.about[0]}</p>
       </header>
 
-      {jobs.map((job) => (
-        <JobEntry key={job.company + job.from} job={job} />
-      ))}
+      <Section title={ui.experience.title}>
+        {jobs.map((job) => (
+          <JobEntry
+            key={job.company + job.from}
+            job={job}
+            headingLevel={3}
+          />
+        ))}
+      </Section>
 
       <Section title={ui.projects.title}>
         <ul className="space-y-3">

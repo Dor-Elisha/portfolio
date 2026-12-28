@@ -26,7 +26,6 @@ try {
   await waitForServer();
   const browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage();
-  await page.addInitScript(() => localStorage.setItem("theme", "light"));
   await page.goto(url, { waitUntil: "networkidle" });
   await page.pdf({
     path: output,

@@ -23,7 +23,11 @@ export default async function ExperiencePage({ params }: Props) {
       <PageHeader title={ui.title} intro={ui.intro} />
       <div className="space-y-16">
         {jobs.map((job) => (
-          <JobEntry key={job.company + job.from} job={job} />
+          <JobEntry
+            key={job.company + job.from}
+            job={job}
+            headingLevel={2}
+          />
         ))}
         <Section title={ui.skills}>
           <SkillGroups groups={skills} />

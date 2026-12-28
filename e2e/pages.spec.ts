@@ -48,7 +48,7 @@ test("about tells the story in first person", async ({ page }) => {
 test("contact links to email, LinkedIn and GitHub", async ({ page }) => {
   await page.goto("/en/contact");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: "Email" })).toHaveAttribute(
+  await expect(main.getByRole("link", { name: "dorelisha21@gmail.com" })).toHaveAttribute(
     "href",
     "mailto:dorelisha21@gmail.com",
   );

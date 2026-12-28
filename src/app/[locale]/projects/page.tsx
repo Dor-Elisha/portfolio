@@ -26,7 +26,9 @@ export default async function ProjectsPage({ params }: Props) {
         items={projects.map((project) => ({
           id: project.slug,
           tags: project.tags,
-          card: <ProjectCard project={project} locale={locale} />,
+          card: (
+            <ProjectCard project={project} locale={locale} headingLevel={2} />
+          ),
         }))}
       />
     </>

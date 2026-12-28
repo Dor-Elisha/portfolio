@@ -42,7 +42,10 @@ test("opens a project page from its card", async ({ page }) => {
 test("offers the live tool directly on its card", async ({ page }) => {
   await page.goto("/en/projects");
   const card = page.getByRole("article").filter({ hasText: "MX Resolver" });
-  await expect(card.getByRole("link", { name: /Open tool/ })).toHaveAttribute(
+  await expect(card).toContainText("Work");
+  await expect(
+    card.getByRole("link", { name: /^Open tool MX Resolver/ }),
+  ).toHaveAttribute(
     "href",
     "https://trustifi.com/mx-resolver-tool/",
   );

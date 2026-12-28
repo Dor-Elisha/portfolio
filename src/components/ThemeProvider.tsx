@@ -8,6 +8,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       attribute="class"
       defaultTheme="dark"
       enableSystem={false}
+      // globals.css sets color-scheme, so that print can stay light.
+      enableColorScheme={false}
       disableTransitionOnChange
     >
       {children}
