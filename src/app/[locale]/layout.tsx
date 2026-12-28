@@ -47,7 +47,7 @@ export default async function LocaleLayout({
             {ui.skipToContent}
           </a>
           <Header locale={locale} />
-          <main id="main" className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          <main id="main" className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20 print:p-0">
             {children}
           </main>
         </ThemeProvider>

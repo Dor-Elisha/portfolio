@@ -16,7 +16,7 @@ export function Header({ locale }: { locale: Locale }) {
   const ui = getUi(locale);
 
   return (
-    <header className="border-b border-line">
+    <header className="border-b border-line print:hidden">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 px-5 py-3 sm:px-8">
         <Link href={`/${locale}`} className="py-2 font-semibold">
           {ui.siteName}
