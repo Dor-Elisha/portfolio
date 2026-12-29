@@ -1,0 +1,23 @@
+{
+  "title": "Targem",
+  "summary": "Translates a TV episode's subtitles into Hebrew with a team of AI agents.",
+  "tags": ["Web", "AI"],
+  "tech": ["Next.js", "React", "TypeScript", "Node.js", "Claude API", "Redis"],
+  "featured": true,
+  "order": 0,
+  "problem": "Some episodes I wanted to watch had no Hebrew subtitles, so I built an app that makes them.",
+  "built": "A web app where you pick a series and an episode. One agent works out who is speaking to whom, others translate and review the lines, and the finished subtitles go to a Stremio addon. The demo replays a real run.",
+  "challenge": "Keeping a long translation reliable. The work is split into short steps that can resume after a failure, and code checks the agents' output before anything is uploaded.",
+  "images": [
+    {
+      "src": "/projects/targem/run.png",
+      "alt": "A finished translation in Targem: six completed steps, from finding the episode to uploading it, and a line whose gender the review corrected",
+      "width": 1920,
+      "height": 1800
+    }
+  ],
+  "links": {
+    "live": "https://targem.vercel.app",
+    "github": "https://github.com/Dor-Elisha/targem"
+  }
+}

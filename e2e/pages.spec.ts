@@ -18,7 +18,7 @@ test("home introduces the person and leads to CV and projects", async ({
   await expect(
     main.getByRole("heading", { name: "Selected work" }),
   ).toBeVisible();
-  await expect(main.getByRole("article")).toHaveCount(3);
+  await expect(main.getByRole("article")).toHaveCount(4);
   await expect(main).toContainText("Trustifi");
   await expect(main.getByRole("link", { name: "GitHub" })).toBeVisible();
 });
