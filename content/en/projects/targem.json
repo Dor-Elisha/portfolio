@@ -1,19 +1,19 @@
 {
   "title": "Targem",
-  "summary": "Translates a TV episode's subtitles into Hebrew with a team of AI agents.",
+  "summary": "Translates the subtitles of TV episodes and movies into Hebrew with a team of AI agents.",
   "tags": ["Web", "AI"],
-  "tech": ["Next.js", "React", "TypeScript", "Node.js", "Claude API", "Redis"],
+  "tech": ["Next.js", "React", "TypeScript", "Node.js", "Claude API", "OpenAI API", "Gemini API", "Redis"],
   "featured": true,
   "order": 0,
   "problem": "Some episodes I wanted to watch had no Hebrew subtitles, so I built an app that makes them.",
-  "built": "A web app where you pick a series and an episode. One agent works out who is speaking to whom, others translate and review the lines, and the finished subtitles go to a Stremio addon. The demo replays a real run.",
-  "challenge": "Keeping a long translation reliable. The work is split into short steps that can resume after a failure, and code checks the agents' output before anything is uploaded.",
+  "built": "An open-source app that runs on your own computer, in the browser, in the terminal or through an AI agent such as Claude Code. You pick an episode or a movie. One agent finds the right subtitles, one works out who is speaking to whom, and others translate and review the lines. The result is a subtitle file for any video player. The online demo replays a real translation of an episode.",
+  "challenge": "Keeping a long translation reliable. The work is split into short steps that can resume after a failure, and code checks the agents' output before anything is saved.",
   "images": [
     {
-      "src": "/projects/targem/run.png",
-      "alt": "A finished translation in Targem: six completed steps, from finding the episode to uploading it, and a line whose gender the review corrected",
-      "width": 1920,
-      "height": 1800
+      "src": "/projects/targem/translating.png",
+      "alt": "Targem translating an episode: two agents have finished finding and reading the subtitles, a third is writing the Hebrew with 5 of 8 scenes done, and a fourth will review it",
+      "width": 2400,
+      "height": 1760
     }
   ],
   "links": {
