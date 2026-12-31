@@ -13,16 +13,33 @@ async function press(page: Page, target: Locator, property: string, value: strin
   }, { capture: true, once: true }));
   await target.scrollIntoViewIfNeeded();
   if (touch) {
-    const session = await page.context().newCDPSession(page);
+    // Chrome can apply :active only briefly on release. Sample in the browser
+    // rather than racing that frame with a protocol round trip.
+    const sample = await target.evaluateHandle((el, key) => {
+      const snapshot = () => ({
+        value: getComputedStyle(el).getPropertyValue(key),
+        background: getComputedStyle(el).backgroundColor,
+        color: getComputedStyle(el).color,
+      });
+      const result = { rest: snapshot(), active: "", parent: "" };
+      const capture = () => {
+        if (!el.matches(":active")) return;
+        result.active = snapshot().value;
+        const card = el.parentElement?.closest("article");
+        if (card) result.parent = getComputedStyle(card).backgroundColor;
+      };
+      window.addEventListener("click", capture, { once: true, capture: true });
+      return result;
+    }, property);
     const { x, y, width, height } = (await target.boundingBox())!;
-    const tap = session.send("Input.synthesizeTapGesture", {
-      x: x + width / 2, y: y + height / 2, duration: 900, gestureSourceType: "touch",
-    });
-    await expect.poll(() => target.evaluate(el => el.matches(":active")), { timeout: 800 }).toBe(true);
-    await expect.soft(target).toHaveCSS(property, value, { timeout: 400 });
-    await tap;
-    await session.detach();
-    await expect(target).not.toHaveCSS(property, value);
+    await page.touchscreen.tap(x + width / 2, y + height / 2);
+    const { active, parent, rest } = await sample.jsonValue();
+    await sample.dispose();
+    expect(active).toBe(value);
+    if (parent) expect(parent).toBe(clear);
+    await expect(target).toHaveCSS(property, rest.value);
+    await expect(target).toHaveCSS("background-color", rest.background);
+    await expect(target).toHaveCSS("color", rest.color);
   } else {
     await target.hover();
     await page.mouse.down();
