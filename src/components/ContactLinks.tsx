@@ -10,10 +10,7 @@ export function ContactLinks({ locale }: { locale: Locale }) {
   return (
     <ul className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
       <li>
-        <a
-          href={`mailto:${email}`}
-          className="font-medium text-accent underline-offset-4 hover:underline"
-        >
+        <a href={`mailto:${email}`} className="site-link">
           {email}
         </a>
       </li>

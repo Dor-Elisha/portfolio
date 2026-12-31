@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectDetails } from "@/components/ProjectDetails";
+import { TextLink } from "@/components/ui/TextLink";
 import { getProject, getProjects } from "@/lib/content";
 import { locales } from "@/lib/i18n";
 import { localeFrom } from "@/lib/params";
@@ -34,12 +34,9 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Link
-        href={`/${locale}/projects`}
-        className="mb-6 inline-block text-muted underline-offset-4 hover:text-ink hover:underline"
-      >
-        {getUi(locale).projects.back}
-      </Link>
+      <p className="mb-3">
+        <TextLink href={`/${locale}/projects`}>{getUi(locale).projects.back}</TextLink>
+      </p>
       <ProjectDetails project={project} locale={locale} />
     </>
   );

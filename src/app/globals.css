@@ -2,43 +2,160 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* DESIGN.md calls canvas "Ground", surface "Slab" and accent "Link". */
 :root {
-  --canvas: #fbf9f9;
-  --surface: #f3eeef;
-  --line: #e0d7d9;
-  --ink: #221a1c;
-  --muted: #6a5c60;
-  --accent: #8c1426;
+  --canvas: #f5f7fa;
+  --surface: #e6ecf4;
+  --line: #c5d0df;
+  --edge: #c5d0df;
+  --ink: #13203a;
+  --muted: #46556e;
+  --accent: #22508f;
   --on-accent: #ffffff;
+  --gold: #e6b65c;
+  --gold-hover: #f2c876;
+  --on-gold: #1d1503;
+  --figure: #875608;
+  --typeface: var(--font-red-hat);
   color-scheme: light;
 }
 
-/* Paper always gets the light palette. */
 @media not print {
   .dark {
-    --canvas: #141113;
-    --surface: #1e1a1c;
-    --line: #352e31;
-    --ink: #f1ecee;
-    --muted: #ab9fa3;
-    --accent: #f08a93;
-    --on-accent: #2a0a10;
+    --canvas: #0e1728;
+    --surface: #152138;
+    --line: #2b3b58;
+    --edge: #33466a;
+    --ink: #f1f4f9;
+    --muted: #b3c0d4;
+    --accent: #a9c5ec;
+    --on-accent: #0e1728;
+    --figure: #e6b65c;
     color-scheme: dark;
   }
+}
+
+/* Paper keeps its own light palette and typeface, because the CV is printed from a page. */
+@media print {
+  :root {
+    --canvas: #fbf9f9;
+    --surface: #f3eeef;
+    --line: #e0d7d9;
+    --ink: #221a1c;
+    --muted: #6a5c60;
+    --accent: #8c1426;
+    --on-accent: #ffffff;
+    --typeface: var(--font-plex);
+  }
+}
+
+@theme {
+  --breakpoint-md: 54rem;
+  --breakpoint-xl: 69rem;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-edge: var(--edge);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-on-gold: var(--on-gold);
+  --color-figure: var(--figure);
+  --font-sans: var(--typeface), system-ui, sans-serif;
+}
+
+/* The width and side padding shared by the header and every page. */
+@utility page-container {
+  margin-inline: auto;
+  max-width: 75rem;
+  padding-inline: 1.25rem;
+
+  @variant md {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* A standalone link: on screen, always underlined and tall enough to tap. */
+@utility site-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 500;
+  transition:
+    color 200ms,
+    text-decoration-color 200ms;
+
+  @media screen {
+    min-height: 2.75rem;
+    text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.3em;
+  }
+
+  @variant hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Columns 5 to 12 of a split Band; the full width on phones. */
+@utility band-main {
+  grid-column: 1 / -1;
+
+  @variant md {
+    grid-column: 5 / -1;
+  }
+}
+
+@layer components {
+  /* A slab runs to one edge of the screen and rounds a single corner on the other side. */
+  .slab-top-start,
+  .slab-bottom-end {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset-block: 0;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+    }
+  }
+
+  .slab-top-start::before {
+    inset-inline: max(0px, 50% - 40rem) 0;
+    border-inline-end: 0;
+    border-start-start-radius: 3.5rem;
+
+    @variant md {
+      border-start-start-radius: 7rem;
+    }
+  }
+
+  .slab-bottom-end::before {
+    inset-inline: 0 max(0px, 50% - 40rem);
+    border-inline-start: 0;
+    border-end-end-radius: 3.5rem;
+
+    @variant md {
+      border-end-end-radius: 7rem;
+    }
+  }
 }
 
 @layer base {
+  html {
+    /* Clears the sticky header when a section link jumps. */
+    scroll-padding-block-start: 5.5rem;
+  }
+
   body {
     background: var(--canvas);
     color: var(--ink);
@@ -51,8 +168,46 @@
     }
   }
 
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+  /* Screen only: anything that changes size or spacing here would reflow the printed CV. */
+  @media screen {
+    body {
+      font-size: 1rem;
+      line-height: 1.6;
+
+      @variant md {
+        font-size: 1.0625rem;
+      }
+    }
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.022em;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--on-gold);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .dark :focus-visible {
+      outline-color: var(--gold);
+    }
   }
 }

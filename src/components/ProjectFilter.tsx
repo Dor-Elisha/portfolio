@@ -31,7 +31,7 @@ export function ProjectFilter({ tags, items, labels }: ProjectFilterProps) {
             type="button"
             aria-pressed={selected === value}
             onClick={() => setSelected(value)}
-            className="cursor-pointer rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+            className="min-h-11 cursor-pointer rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
           >
             {label}
           </button>

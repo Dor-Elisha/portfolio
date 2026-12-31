@@ -17,6 +17,17 @@ test("prints dark text on paper from the dark theme", async ({ page }) => {
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
 });
 
+test("uses the site typeface on screen and the CV typeface on paper", async ({ page }) => {
+  await page.goto("/en/cv");
+  const body = page.locator("body");
+  await expect(body).toHaveCSS("font-family", /Red Hat Display/);
+  await expect(body).toHaveCSS("background-color", "rgb(14, 23, 40)");
+  await page.emulateMedia({ media: "print" });
+  await expect(body).toHaveCSS("font-family", /Plex/);
+  await expect(body).toHaveCSS("font-size", "16px");
+  await expect(body).toHaveCSS("line-height", "24px");
+});
+
 for (const route of routes) {
   test(`${route} never skips a heading level`, async ({ page }) => {
     await page.goto(route);

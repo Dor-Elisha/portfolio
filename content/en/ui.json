@@ -4,10 +4,11 @@
   "skipToContent": "Skip to content",
   "nav": {
     "label": "Main",
+    "mobileMenu": "Navigation menu",
     "projects": "Projects",
     "experience": "Experience",
-    "studies": "Studies",
-    "about": "About",
+    "skills": "Skills",
+    "education": "Education",
     "contact": "Contact"
   },
   "theme": {
@@ -17,12 +18,24 @@
   "home": {
     "downloadCv": "Download CV",
     "viewProjects": "View projects",
+    "headlineHighlight": "4 years",
     "selectedWork": "Selected work",
+    "featuredProject": "Featured independent project",
+    "liveDemo": "Live demo",
+    "caseStudy": "Read case study",
+    "publicTools": "Projects at Trustifi",
     "experience": "Experience",
     "experienceLink": "See my experience",
-    "studies": "Studies",
-    "studiesLink": "See my studies",
-    "contact": "Get in touch"
+    "experienceHighlights": [
+      { "figure": "20+", "phrase": "20+ full-stack product features" },
+      { "figure": "65%", "phrase": "helped reduce product-related support tickets by approximately 65%" },
+      { "figure": "45%", "phrase": "an approximately 45% increase in website traffic" }
+    ],
+    "education": "Education",
+    "transcript": "View full transcript",
+    "contact": "About & contact",
+    "aboutSummary": "I taught myself web development and volunteered to redesign Trustifi’s marketing site. That led to a role on its development team. I’ve been working toward my computer science degree alongside my work as a developer.",
+    "aboutLink": "More about me"
   },
   "projects": {
     "title": "Projects",

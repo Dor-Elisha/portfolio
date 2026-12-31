@@ -27,6 +27,9 @@ try {
   const browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage();
   await page.goto(url, { waitUntil: "networkidle" });
+  // The CV typeface loads only for print, so wait for it here.
+  await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => document.fonts.ready);
   await page.pdf({
     path: output,
     format: "A4",

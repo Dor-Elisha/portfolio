@@ -20,7 +20,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline ${className}`}
+      className={`site-link gap-1.5 ${className}`}
     >
       {children}
       <svg

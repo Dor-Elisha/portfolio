@@ -1,39 +1,46 @@
-import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
-import { NavLink } from "./NavLink";
+import { MobileNavigation } from "./MobileNavigation";
 import { ThemeToggle } from "./ThemeToggle";
 
 const sections = [
-  "projects",
   "experience",
-  "studies",
-  "about",
+  "projects",
+  "skills",
+  "education",
   "contact",
 ] as const;
 
 export function Header({ locale }: { locale: Locale }) {
   const ui = getUi(locale);
+  const links = sections.map((section) => ({
+    href: `/${locale}#${section}`,
+    label: ui.nav[section],
+  }));
 
   return (
-    <header className="border-b border-line print:hidden">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-8 px-5 py-3 sm:px-8">
-        <Link href={`/${locale}`} className="py-2 font-semibold">
-          {ui.siteName}
-        </Link>
-        <nav
-          aria-label={ui.nav.label}
-          className="order-last flex w-full flex-wrap gap-x-4 gap-y-1 pb-1 text-sm sm:order-none sm:ms-auto sm:w-auto sm:gap-x-6 sm:pb-0 sm:text-base"
+    <header className="sticky top-0 z-10 h-15 border-b border-line bg-canvas md:h-17 print:hidden">
+      <div className="page-container flex h-full items-center md:gap-x-8">
+        {/* Native fragments move focus to the destination heading. */}
+        <a
+          href={`/${locale}#top`}
+          className="me-auto inline-flex min-h-11 items-center font-semibold"
         >
-          {sections.map((section) => (
-            <NavLink key={section} href={`/${locale}/${section}`}>
-              {ui.nav[section]}
-            </NavLink>
+          {ui.siteName}
+        </a>
+        <nav aria-label={ui.nav.label} className="hidden gap-x-8 text-base md:flex">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="inline-flex min-h-11 items-center text-muted transition-colors duration-200 hover:text-ink"
+            >
+              {link.label}
+            </a>
           ))}
         </nav>
-        <div className="ms-auto sm:ms-0">
-          <ThemeToggle labels={ui.theme} />
-        </div>
+        <ThemeToggle labels={ui.theme} />
+        <MobileNavigation label={ui.nav.label} buttonLabel={ui.nav.mobileMenu} links={links} />
       </div>
     </header>
   );

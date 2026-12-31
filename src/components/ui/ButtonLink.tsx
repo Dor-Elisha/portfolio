@@ -2,25 +2,19 @@ import Link from "next/link";
 
 type ButtonLinkProps = {
   href: string;
-  variant: "primary" | "secondary";
   /** Set for files, which are downloaded instead of navigated to. */
   download?: boolean;
   children: React.ReactNode;
 };
 
-const variants = {
-  primary: "border-accent bg-accent text-on-accent hover:opacity-90",
-  secondary: "border-line hover:border-accent",
-};
+const className =
+  "inline-flex min-h-11 items-center justify-center rounded bg-gold px-6 font-semibold text-on-gold transition-colors duration-200 hover:bg-gold-hover";
 
 export function ButtonLink({
   href,
-  variant,
   download = false,
   children,
 }: ButtonLinkProps) {
-  const className = `inline-block rounded-md border px-5 py-2.5 font-medium transition ${variants[variant]}`;
-
   return download ? (
     <a href={href} download className={className}>
       {children}
