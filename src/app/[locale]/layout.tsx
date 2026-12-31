@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { getProfile } from "@/lib/content";
 import { dirFor, locales } from "@/lib/i18n";
 import { localeFrom } from "@/lib/params";
+import { shareImageSize, siteUrl } from "@/lib/site";
 import { getUi } from "@/lib/ui";
 import { plex, redHat } from "../fonts";
 import "../globals.css";
@@ -16,10 +18,27 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const ui = getUi(await localeFrom(params));
+  const locale = await localeFrom(params);
+  const ui = getUi(locale);
+  const { name, title, headline } = getProfile(locale);
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: ui.siteName, template: `%s · ${ui.siteName}` },
     description: ui.siteDescription,
+    // "./" is the current page. Titles and descriptions follow each page's own.
+    alternates: { canonical: "./" },
+    openGraph: {
+      type: "website",
+      url: "./",
+      siteName: ui.siteName,
+      images: {
+        url: `/${locale}/share.png`,
+        alt: `${name}, ${title}. ${headline}.`,
+        type: "image/png",
+        ...shareImageSize,
+      },
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
