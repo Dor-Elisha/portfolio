@@ -8,7 +8,7 @@ type ButtonLinkProps = {
 };
 
 const className =
-  "inline-flex min-h-11 items-center justify-center rounded bg-gold px-6 font-semibold text-on-gold transition-colors duration-200 hover:bg-gold-hover";
+  "inline-flex min-h-11 items-center justify-center rounded bg-gold px-6 font-semibold text-on-gold transition-colors duration-200 hover:bg-gold-hover active:bg-gold-press active:duration-0";
 
 export function ButtonLink({
   href,

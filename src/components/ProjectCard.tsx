@@ -20,12 +20,12 @@ export function ProjectCard({
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <article className="relative flex h-full flex-col rounded-lg border border-line p-6 transition-colors hover:border-accent">
+    <article className="relative flex h-full flex-col rounded-lg border border-line p-6 case-study has-[.stretched-link:active]:bg-line has-[.stretched-link:active]:duration-0">
       <Heading className="text-lg font-semibold">
         {/* The pseudo-element makes the whole card clickable. */}
         <Link
           href={`/${locale}/projects/${project.slug}`}
-          className="after:absolute after:inset-0 after:rounded-lg"
+          className="stretched-link after:rounded-lg"
         >
           {project.title}
         </Link>

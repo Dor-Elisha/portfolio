@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { getUi } from "@/lib/ui";
-import { MobileNavigation } from "./MobileNavigation";
+import { SectionLinks } from "./SectionLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
 const sections = [
@@ -14,6 +14,7 @@ const sections = [
 export function Header({ locale }: { locale: Locale }) {
   const ui = getUi(locale);
   const links = sections.map((section) => ({
+    id: section,
     href: `/${locale}#${section}`,
     label: ui.nav[section],
   }));
@@ -24,23 +25,13 @@ export function Header({ locale }: { locale: Locale }) {
         {/* Native fragments move focus to the destination heading. */}
         <a
           href={`/${locale}#top`}
-          className="me-auto inline-flex min-h-11 items-center font-semibold"
+          className="quiet-link me-auto inline-flex min-h-11 items-center font-semibold"
         >
           {ui.siteName}
         </a>
-        <nav aria-label={ui.nav.label} className="hidden gap-x-8 text-base md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-11 items-center text-muted transition-colors duration-200 hover:text-ink"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <ThemeToggle labels={ui.theme} />
-        <MobileNavigation label={ui.nav.label} buttonLabel={ui.nav.mobileMenu} links={links} />
+        <SectionLinks label={ui.nav.label} buttonLabel={ui.nav.mobileMenu} links={links}>
+          <ThemeToggle labels={ui.theme} />
+        </SectionLinks>
       </div>
     </header>
   );

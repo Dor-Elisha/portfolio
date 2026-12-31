@@ -96,7 +96,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <p className="mt-7 text-[clamp(1.3125rem,2.7vw,2.125rem)] font-medium tracking-[-0.02em]">
             <a
               href={`mailto:${email}`}
-              className="inline-flex min-h-11 items-center underline decoration-current/45 decoration-1 underline-offset-[0.3em] transition-colors duration-200 hover:decoration-current"
+              className="inline-flex min-h-11 items-center press-link underline decoration-current/45 decoration-1 underline-offset-[0.3em] transition-colors duration-200 hover:decoration-current"
             >
               {email}
             </a>

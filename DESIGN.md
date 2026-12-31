@@ -20,6 +20,7 @@ colors:
   figure-light: "#875608"
   gold: "#e6b65c"
   gold-hover: "#f2c876"
+  gold-press: "#cf9a3c"
   on-gold: "#1d1503"
 typography:
   display:
@@ -229,9 +230,16 @@ Three columns, each opened by an Edge rule. Title, summary and "Open tool". No b
 
 One ruled row per group: name on the start side, items on the end side.
 
+### Feedback
+
+- Hover on pointer devices: Muted turns to Ink, quiet links gain an underline, controls gain a Slab fill and project edges turn Link blue. Only the targeted link responds.
+- Press immediately, release over 200ms. Links use Ink and a 2px underline. Controls and cards use Line, the CV action uses `#cf9a3c`. Selected filters retain their fill.
+- Focus surrounds the entire target. The open menu button keeps its Slab fill and Ink icon. The current section uses Ink with a 2px Link rule below, or at the inline start on mobile.
+- The menu icon turns into a close mark over 200ms. The panel fades in over 150ms and closes immediately. External arrows move 2px up and outward on hover over 200ms. Reduced motion keeps color and opacity feedback without movement.
+
 ### Motion
 
-One moment only: each amber rule above a result draws from the start side in 900ms with `cubic-bezier(0.16, 1, 0.3, 1)`, once, when it scrolls into view. Rules already on screen when the page loads, and all rules under reduced motion or without JavaScript, are simply there. Hover color changes take 200ms. Section links jump without smooth scrolling.
+Each amber rule above a result draws from the start side in 900ms with `cubic-bezier(0.16, 1, 0.3, 1)`, once, when it scrolls into view. Rules already on screen when the page loads, and all rules under reduced motion or without JavaScript, are simply there. Hover color changes take 200ms. Section links jump without smooth scrolling.
 
 ### Focus
 
@@ -255,4 +263,4 @@ A two-pixel ring with a 4px offset: amber in dark mode, link blue in light mode.
 - **Don't** wrap content in same-size cards or put cards inside cards.
 - **Don't** add shadows, gradients, glass effects or decorative icons.
 - **Don't** add small labels above headings, skill bars or percentages of skill.
-- **Don't** animate anything beyond the result rules and hover colors.
+- **Don't** animate anything beyond the result rules and the interactions listed under Feedback.

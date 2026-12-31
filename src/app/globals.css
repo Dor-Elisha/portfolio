@@ -14,6 +14,7 @@
   --on-accent: #ffffff;
   --gold: #e6b65c;
   --gold-hover: #f2c876;
+  --gold-press: #cf9a3c;
   --on-gold: #1d1503;
   --figure: #875608;
   --typeface: var(--font-red-hat);
@@ -65,6 +66,7 @@
   --color-on-accent: var(--on-accent);
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);
+  --color-gold-press: var(--gold-press);
   --color-on-gold: var(--on-gold);
   --color-figure: var(--figure);
   --font-sans: var(--typeface), system-ui, sans-serif;
@@ -81,8 +83,73 @@
   }
 }
 
+@utility stretched-link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  @media screen {
+    &:focus-visible {
+      outline: none;
+    }
+    &:focus-visible::after {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      @variant dark {
+        outline-color: var(--gold);
+      }
+    }
+  }
+}
+
+@utility case-study {
+  @apply transition-colors duration-200;
+  @media (hover: hover) {
+    &:has(.stretched-link:hover) {
+      border-color: var(--accent);
+    }
+  }
+}
+
+@utility press-link {
+  &:active {
+    color: var(--ink);
+    text-decoration: underline 2px currentColor;
+    text-underline-offset: 0.3em;
+    transition-duration: 0s;
+  }
+}
+
+@utility quiet-link {
+  @apply press-link transition-colors duration-200;
+  @media screen {
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.3em;
+  }
+  @variant hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility control-fill {
+  @apply transition-colors duration-200;
+  &:not([aria-pressed="true"]) {
+    @variant hover {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+    &:active {
+      background-color: var(--line);
+      color: var(--ink);
+      transition-duration: 0s;
+    }
+  }
+}
+
 /* A standalone link: on screen, always underlined and tall enough to tap. */
 @utility site-link {
+  @apply press-link;
   display: inline-flex;
   align-items: center;
   color: var(--accent);

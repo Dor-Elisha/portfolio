@@ -22,7 +22,7 @@ export function ThemeToggle({ labels }: ThemeToggleProps) {
       type="button"
       aria-label={isDark ? labels.toLight : labels.toDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded text-muted transition-colors duration-200 hover:bg-surface hover:text-ink"
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded text-muted control-fill"
     >
       <svg
         aria-hidden="true"

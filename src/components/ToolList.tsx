@@ -21,12 +21,12 @@ export function ToolList({ projects, locale, labelledBy }: ToolListProps) {
     >
       {projects.map(({ slug, title, summary, links }) => (
         <li key={slug}>
-          <article className="relative flex h-full flex-col items-start border-t border-edge pt-2.5">
+          <article className="relative flex h-full flex-col items-start case-study border-t border-edge pt-2.5">
             <h4 className="text-[1.1875rem] font-semibold">
               {/* The pseudo-element makes the whole item clickable. */}
               <Link
                 href={`/${locale}/projects/${slug}`}
-                className="inline-flex min-h-11 items-center underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-colors duration-200 after:absolute after:inset-0 hover:decoration-current"
+                className="inline-flex min-h-11 items-center quiet-link stretched-link"
               >
                 {title}
               </Link>

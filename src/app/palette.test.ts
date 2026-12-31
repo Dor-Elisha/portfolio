@@ -48,6 +48,8 @@ const pairs = [
   ["figure", "surface"],
   ["on-gold", "gold"],
   ["on-gold", "gold-hover"],
+  ["on-gold", "gold-press"],
+  ["ink", "line"],
   ["on-accent", "accent"],
 ] as const;
 
