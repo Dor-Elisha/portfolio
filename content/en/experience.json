@@ -20,7 +20,7 @@
   "skills": [
     {
       "group": "Frontend",
-      "items": ["Angular", "TypeScript", "JavaScript", "HTML", "CSS", "Responsive web development", "Reusable UI components"]
+      "items": ["Angular", "React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Responsive web development", "Reusable UI components"]
     },
     {
       "group": "Backend",

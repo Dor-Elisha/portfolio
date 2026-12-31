@@ -1,6 +1,7 @@
 {
   "title": "Targem",
   "summary": "Translates the subtitles of TV episodes and movies into Hebrew with a team of AI agents.",
+  "cvDetails": "Four agents find, analyze, translate and review the subtitles. Code checks every line before the file is saved, and an interrupted run continues where it stopped. Built with Next.js, React, TypeScript and Node.js.",
   "tags": ["Web", "AI"],
   "tech": ["Next.js", "React", "TypeScript", "Node.js", "Claude API", "OpenAI API", "Gemini API", "Redis"],
   "featured": true,

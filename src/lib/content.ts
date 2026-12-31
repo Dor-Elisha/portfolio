@@ -9,6 +9,8 @@ import type { Locale } from "./i18n";
 const projectSchema = z.strictObject({
   title: z.string().min(1),
   summary: z.string().min(1),
+  /** A few more words for the CV, which has no page for each project. */
+  cvDetails: z.string().min(1).optional(),
   tags: z.array(z.string().min(1)).min(1),
   tech: z.array(z.string().min(1)),
   featured: z.boolean(),

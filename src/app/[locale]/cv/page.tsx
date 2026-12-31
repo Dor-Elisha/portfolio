@@ -66,15 +66,20 @@ export default async function CvPage({ params }: Props) {
 
       <Section title={ui.projects.title}>
         <ul className="space-y-3">
-          {projects.map(({ slug, title, summary, links }) => (
+          {projects.map(({ slug, title, summary, cvDetails, links }) => (
             <li key={slug} className="break-inside-avoid">
               <p className="font-medium">{title}</p>
               <p className="text-muted">{summary}</p>
-              {links?.live && (
-                <a href={links.live} className="text-accent">
-                  {withoutProtocol(links.live)}
-                </a>
-              )}
+              {cvDetails && <p className="text-muted">{cvDetails}</p>}
+              <p className="flex flex-wrap gap-x-6">
+                {[links?.live, links?.github]
+                  .filter((href) => href !== undefined)
+                  .map((href) => (
+                    <a key={href} href={href} className="text-accent">
+                      {withoutProtocol(href)}
+                    </a>
+                  ))}
+              </p>
             </li>
           ))}
         </ul>
